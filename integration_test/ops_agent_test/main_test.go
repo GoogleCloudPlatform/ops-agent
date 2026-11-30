@@ -1895,7 +1895,7 @@ func testDefaultMetrics(ctx context.Context, t *testing.T, logger *log.Logger, v
 			"(sudo swapon /swapfile || sudo /usr/sbin/swapon /swapfile)",
 		}
 
-		isSles16 := strings.Contains(vm.ImageSpec, "sles-16")
+		isSles16 := strings.Contains(vm.ImageSpec, "sles-16") || strings.Contains(vm.ImageSpec, "sles-sap-16")
 		if isSles16 {
 			// SLES 16 uses btrfs by default, which does not support swapfiles created via dd without special handling.
 			// https://www.suse.com/support/kb/doc/?id=000019943
