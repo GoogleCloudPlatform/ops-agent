@@ -63,6 +63,10 @@ func googleCloudLoggingExporter() otel.Component {
 		Config: map[string]interface{}{
 			// Keep trying to send log entries for 1 hour before we drop them.
 			"timeout": "3600s",
+			"log": map[string]interface{}{
+				// Spread log requests across multiple gRPC connections.
+				"grpc_pool_size": 5,
+			},
 			"sending_queue": map[string]interface{}{
 				"enabled": true,
 				// Set queue_size to "(num_consumers + 2)*1000" to always have a new batch ready.
