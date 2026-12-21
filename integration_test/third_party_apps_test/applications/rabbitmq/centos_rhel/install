@@ -10,25 +10,15 @@ esac
 
 sudo yum install -y curl epel-release
 
-# until there is a rabbitmq-server package for rhel 9, use the el8 package
-if [[ "$(uname -m)" == aarch64 ]]; then
-  # until the packagecloud.io erlang package has an option for aarch64
-  curl -sfL -O https://github.com/rabbitmq/erlang-rpm/releases/download/v26.0.2/erlang-26.0.2-1.el8.aarch64.rpm
-  sudo dnf install -y ./erlang-26.0.2-1.el8.aarch64.rpm
-else
-  curl -s https://packagecloud.io/install/repositories/rabbitmq/erlang/script.rpm.sh --output erlang.rpm.sh
-  chmod +x  erlang.rpm.sh
-  sudo os=el dist=${MAJOR_VERSION_ID} ./erlang.rpm.sh
-fi
+# Install Erlang and RabbitMQ directly from RabbitMQ's official GitHub Releases
+# (packagecloud.io/rabbitmq/rabbitmq-server GPG keys fail on Rocky 8/9).
+ARCH=$(uname -m)
+curl -sfL -O "https://github.com/rabbitmq/erlang-rpm/releases/download/v26.0.2/erlang-26.0.2-1.el${MAJOR_VERSION_ID}.${ARCH}.rpm"
+sudo dnf install -y "./erlang-26.0.2-1.el${MAJOR_VERSION_ID}.${ARCH}.rpm"
 
-curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh --output rabbitmq-server.rpm.sh
-chmod +x  rabbitmq-server.rpm.sh
-sudo os=el dist=${MAJOR_VERSION_ID} ./rabbitmq-server.rpm.sh
-
-sudo yum makecache -y \
-    --disablerepo='*' --enablerepo='rabbitmq_rabbitmq-server'
-
-sudo yum -y install rabbitmq-server
+# RabbitMQ 3.13.7 ships a single el8 noarch RPM compatible with both EL 8 and EL 9.
+curl -sfL -O https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.13.7/rabbitmq-server-3.13.7-1.el8.noarch.rpm
+sudo dnf install -y ./rabbitmq-server-3.13.7-1.el8.noarch.rpm
 
 sudo systemctl daemon-reload
 sudo systemctl enable rabbitmq-server
