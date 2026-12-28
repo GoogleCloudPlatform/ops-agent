@@ -175,7 +175,7 @@ func (c ModularConfig) Generate(ctx context.Context) (string, error) {
 					"pull": map[string]interface{}{
 						"exporter": map[string]interface{}{
 							"prometheus": map[string]interface{}{
-								"host": "0.0.0.0",
+								"host": "127.0.0.1",
 								"port": c.MetricsPort,
 
 								// See https://docs.datadoghq.com/opentelemetry/migrate/collector_0_120_0/#changes-to-prometheus-server-reader-defaults for why these fields are needed.

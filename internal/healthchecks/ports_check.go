@@ -29,8 +29,7 @@ import (
 )
 
 const (
-	tcpHost  = "0.0.0.0"
-	tcp6Host = "::"
+	tcpHost = "127.0.0.1"
 )
 
 type PortsCheck struct{}
@@ -88,13 +87,8 @@ func runOtelCollectorCheck(logger logs.StructuredLogger) error {
 		return nil
 	}
 
-	// Opentelemetry-collector listens in both tcp4 and tcp6. Check for opentelemetry-collector self metrics port.
+	// Opentelemetry-collector listens on tcp4. Check for opentelemetry-collector self metrics port.
 	err = runPortCheck(logger, int(portutil.GetPortFromEnv(otel.ExperimentalMetricsPortEnv, otel.MetricsPort)), tcpHost, "tcp4", OtelMetricsPortErr)
-	if err != nil {
-		return err
-	}
-
-	err = runPortCheck(logger, int(portutil.GetPortFromEnv(otel.ExperimentalMetricsPortEnv, otel.MetricsPort)), tcp6Host, "tcp6", OtelMetricsPortErr)
 	if err != nil {
 		return err
 	}
