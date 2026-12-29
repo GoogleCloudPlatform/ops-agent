@@ -153,7 +153,7 @@ func (r AgentSelfMetrics) PrometheusMetricsPipeline(ctx context.Context) otel.Re
 							"metrics_path":    "/metrics",
 							"static_configs": []map[string]interface{}{{
 								// TODO(b/196990135): Customization for the port number
-								"targets": []string{fmt.Sprintf("0.0.0.0:%d", r.FluentBitPort)},
+								"targets": []string{fmt.Sprintf("127.0.0.1:%d", r.FluentBitPort)},
 							}},
 						},
 						{
@@ -161,7 +161,7 @@ func (r AgentSelfMetrics) PrometheusMetricsPipeline(ctx context.Context) otel.Re
 							"scrape_interval": "1m",
 							"static_configs": []map[string]interface{}{{
 								// TODO(b/196990135): Customization for the port number
-								"targets": []string{fmt.Sprintf("0.0.0.0:%d", r.OtelPort)},
+								"targets": []string{fmt.Sprintf("127.0.0.1:%d", r.OtelPort)},
 							}},
 						},
 					},
