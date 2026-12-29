@@ -1426,12 +1426,12 @@ receivers:
         scrape_interval: 1m
         static_configs:
         - targets:
-          - 0.0.0.0:20202
+          - 127.0.0.1:20202
       - job_name: otel-collector
         scrape_interval: 1m
         static_configs:
         - targets:
-          - 0.0.0.0:20201
+          - 127.0.0.1:20201
   sqlquery/oracledb:
     collection_interval: 60s
     datasource: oracle://sys:p%40ssword@myhost.domain:1111/db19c.domain?SSL=ENABLE&SSL+VERIFY=ENABLE&WALLET=%2Fmy%2Foracle%2Fwallet%2Fpath+here%2F
@@ -2241,7 +2241,7 @@ service:
       - pull:
           exporter:
             prometheus:
-              host: 0.0.0.0
+              host: 127.0.0.1
               port: 20201
               without_scope_info: true
               without_type_suffix: true
